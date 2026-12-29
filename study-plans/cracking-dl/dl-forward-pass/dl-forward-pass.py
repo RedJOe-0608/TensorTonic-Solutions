@@ -12,8 +12,9 @@ def forward_pass(x: list, weights: list, biases: list) -> dict:
     n_layers = len(weights)
  
     for i, (layer_weights, layer_bias) in enumerate(zip(weights, biases)):
-        
-        z = np.dot(x, np.array(layer_weights).T) + layer_bias
+        layer_weights = np.asarray(layer_weights, dtype=np.float64)
+        layer_bias = np.asarray(layer_bias, dtype=np.float64)
+        z = np.dot(x, layer_weights.T) + layer_bias
         
         pre_activations.append(z)
         
