@@ -14,10 +14,12 @@ def forward_pass(x: list, weights: list, biases: list) -> dict:
     for i, (layer_weights, layer_bias) in enumerate(zip(weights, biases)):
         layer_weights = np.asarray(layer_weights, dtype=np.float64)
         layer_bias = np.asarray(layer_bias, dtype=np.float64)
+        
         z = np.dot(x, layer_weights.T) + layer_bias
         
         pre_activations.append(z)
-        
+
+        # Apply relu to all layers except the final layer
         x = np.maximum(0, z) if i < n_layers - 1 else z
         activations.append(x)
 
